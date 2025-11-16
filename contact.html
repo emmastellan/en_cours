@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CONTACT - GRIDWEAR</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="contact.css">
+</head>
+
+<body>
+
+  <div class="contact-bg" aria-hidden="true"></div>
+  <div class="particle-layer" aria-hidden="true"></div>
+
+  <div class="section-green" role="navigation" aria-label="main navigation" style="position:relative; z-index:12;">
+    <div class="section-red" onclick="location.href='index.html'">GRIDWEAR</div>
+    <div class="section-violet" onclick="location.href='apropos.html'">A PROPOS</div>
+    <div class="section-maroon" onclick="location.href='boutique.html'">BOUTIQUE</div>
+    <div class="section-orange" onclick="location.href='contact.html'">CONTACT</div>
+  </div>
+
+  <main class="contact-wrap" role="main" aria-labelledby="contact-title">
+
+    <section class="contact-hero" aria-labelledby="contact-title">
+      <h1 id="contact-title">Contactez GRIDWEAR</h1>
+      <p class="lead">
+        Besoin d'information produit, d’un partenariat ou d'un service client réactif ?
+        Écris-nous — notre équipe répond en moins de 24 heures. Pour les demandes presse & collaboration, sélectionne la catégorie "Pro".
+      </p>
+
+      <div class="info-row">
+        <div class="info-blob">☎</div>
+        <div class="info-text">
+          <small>Téléphone</small>
+          <strong>+33 1 23 45 67 89</strong>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-blob">✉</div>
+        <div class="info-text">
+          <small>Email</small>
+          <strong>contact@gridwear.fr</strong>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <div class="info-blob">🏁</div>
+        <div class="info-text">
+          <small>Horaires</small>
+          <strong>Lun - Ven • 09:00 - 18:00 (CET)</strong>
+        </div>
+      </div>
+
+      <form id="contactForm" class="contact-form" novalidate>
+        <div class="field">
+          <input type="text" id="name" name="name" placeholder="Nom complet" required aria-label="Nom complet">
+        </div>
+
+        <div class="field">
+          <input type="email" id="email" name="email" placeholder="Adresse e-mail" required aria-label="Adresse email">
+        </div>
+
+        <div class="field">
+          <select id="category" name="category">
+            <option value="client">Client - Commande / SAV</option>
+            <option value="presse">Presse / Partenariat</option>
+            <option value="tech">Technique / Relecture</option>
+            <option value="autre">Autre</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <textarea id="message" name="message" rows="6" placeholder="Votre message..." required aria-label="Votre message"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-primary" type="submit">Envoyer le message</button>
+          <button class="btn-ghost" type="button" id="clearBtn">Effacer</button>
+        </div>
+      </form>
+
+      <small style="display:block;margin-top:18px;color:rgba(255,255,255,0.6);font-size:13px;">
+        Nous respectons votre vie privée — vos informations ne seront jamais partagées.
+      </small>
+    </section>
+
+    <aside class="contact-side">
+
+      <div class="card-map">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="color:var(--accent)">Notre atelier</strong>
+          <small style="color:rgba(255,255,255,0.6);font-size:13px">Paris • France</small>
+        </div>
+
+        <div class="map-mock" id="mapMock">
+          <div class="map-pin" id="mapPin">G</div>
+
+          <svg style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0.06;">
+            <defs>
+              <linearGradient id="lg" x1="0" x2="1">
+                <stop offset="0" stop-color="#ffd220"/>
+                <stop offset="1" stop-color="#ffffff"/>
+              </linearGradient>
+            </defs>
+            <rect x="20" y="20" width="40" height="40" fill="none" stroke="url(#lg)" stroke-width="1"></rect>
+          </svg>
+
+          <div class="map-coords" id="coords">48.8566° N, 2.3522° E</div>
+        </div>
+
+        <small style="display:block;margin-top:12px;color:rgba(255,255,255,0.6);font-size:13px;">
+          Visites sur rendez-vous uniquement — pour toute visite, merci d’utiliser le formulaire.
+        </small>
+      </div>
+
+      <div class="quick-contact">
+        <div class="quick-item" onclick="window.location='mailto:contact@gridwear.fr';">
+          <div class="icon">✉</div>
+          <div class="meta">
+            <small>Support</small>
+            <strong>contact@gridwear.fr</strong>
+          </div>
+        </div>
+
+        <div class="quick-item" onclick="window.location='tel:+33123456789';">
+          <div class="icon">☎</div>
+          <div class="meta">
+            <small>Appel</small>
+            <strong>+33 1 23 45 67 89</strong>
+          </div>
+        </div>
+
+        <div class="quick-item" onclick="navigator.clipboard?.writeText('contact@gridwear.fr').then(()=>showToast('Adresse copiée !'))">
+          <div class="icon">🔗</div>
+          <div class="meta">
+            <small>Partenariats</small>
+            <strong>Copy email</strong>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <div class="toast" id="toast">Message envoyé — merci !</div>
+
+  <script src="contact.js"></script>
+
+</body>
+</html>

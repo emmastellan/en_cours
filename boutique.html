@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOUTIQUE - GRIDWEAR</title>
+
+  <!-- Police -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- CSS global -->
+  <link rel="stylesheet" href="index.css" />
+
+  <!-- CSS spécifique -->
+  <link rel="stylesheet" href="boutique.css" />
+
+  <!-- Font Awesome -->
+  <script src="https://kit.fontawesome.com/a2d9d6e7f1.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <img src="images/shop-bg.jpg" alt="background" class="shop-bg" />
+  <div class="grid-overlay"></div>
+
+  <!-- HEADER -->
+  <div class="section-green">
+    <div class="section-red" onclick="location.href='index.html'">GRIDWEAR</div>
+    <div class="section-violet" onclick="location.href='apropos.html'">A PROPOS</div>
+    <div class="section-maroon" onclick="location.href='boutique.html'">BOUTIQUE</div>
+    <div class="section-orange" onclick="location.href='contact.html'">CONTACT</div>
+  </div>
+
+  <!-- PANIER FLOTTANT -->
+  <div class="cart-floating" id="cartButton">
+    <i class="fas fa-shopping-cart"></i>
+    <div class="cart-count" id="cartCount">0</div>
+  </div>
+
+  <!-- POPUP PANIER -->
+  <div class="cart-popup" id="cartPopup">
+    <h4>Votre Panier</h4>
+    <ul id="cartList"></ul>
+    <div class="total" id="cartTotal">Total : 0€</div>
+    <button onclick="checkout()">Passer commande</button>
+  </div>
+
+  <!-- CONTENU BOUTIQUE -->
+  <div class="shop-container">
+    <h1>Boutique officielle</h1>
+    <div class="products-grid" id="productGrid">
+      <!-- Produits générés via JS -->
+    </div>
+  </div>
+
+  <!-- Script JS -->
+  <script src="boutique.js"></script>
+</body>
+</html>
